@@ -97,8 +97,17 @@ button.go{background:var(--sun);color:var(--ink);font-size:22px}
 #fline{min-height:150px;padding:20px 18px 0;text-align:center;font-family:Spectral,Georgia,serif;font-weight:600;color:#ffe9b8;text-wrap:balance}
 #fline p{margin:0;font-size:clamp(26px,3.7vw,46px);line-height:1.22}#fline small{display:block;margin-top:8px;font-size:clamp(18px,1.9vw,24px);color:var(--w)}
 @media(orientation:landscape){#film{position:absolute;inset:0;height:100%}#fline{position:absolute;left:0;right:0;bottom:0;min-height:0;padding:56px max(24px,8vw) max(16px,3.4vh);background:linear-gradient(#0000,#000b 55%);text-shadow:0 2px 3px #000,0 0 10px #000}#fline:empty{display:none}}
+#welcome{position:fixed;inset:0;z-index:70;background:#000 center/cover;display:flex;align-items:center;justify-content:center}
+#welcome[hidden]{display:none}
+#wfilm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#welcome.done #wfilm{display:none}#welcome.done{background-image:url(img/welcome-end.jpg)}
+#wtop{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));z-index:2;display:flex;gap:8px}
+#wtop button,#wlater{min-height:48px;padding:6px 18px;font-size:18px;background:var(--ink);color:var(--w);border:2px solid var(--sun);border-radius:10px}
+#wgo{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px;text-align:center}
+#wgo[hidden]{display:none}#wgo .play-b{margin:0}
+#wgo p{margin:0;font-size:clamp(20px,2.6vw,30px);font-weight:700;color:#ffe9b8;text-shadow:0 2px 3px #000,0 0 12px #000}
 #skip{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));z-index:2}
-</style><div id="intro" hidden role="dialog" aria-label="Introduction"><video id="film" playsinline preload="none"></video><div id="fline" aria-live="polite"></div><button id="skip">Skip</button></div>
+</style><div id="welcome" hidden role="dialog" aria-label="Welcome to Battle of the Greats"><video id="wfilm" playsinline muted preload="none" poster="img/welcome.jpg"></video><div id="wtop"><button id="wsnd">Sound on</button><button id="wskip">Skip</button></div><div id="wgo" hidden><p>The ink is spreading. History needs you.</p><button class="play-b" id="wstart">Start your adventure</button><button id="wlater">Look around first</button></div></div><div id="intro" hidden role="dialog" aria-label="Introduction"><video id="film" playsinline preload="none"></video><div id="fline" aria-live="polite"></div><button id="skip">Skip</button></div>
 <div id="app" hidden>
 
 <style>
@@ -285,7 +294,7 @@ button.go{background:var(--sun);color:var(--ink);font-size:22px}
 </div>
 <script>
 /* raise RELEASE with every update, so browsers never mix old saved files with new ones */
-const RELEASE=60;window.V=/github\.io$|^127\.|^localhost$/.test(location.hostname)?'?v='+RELEASE:'';
+const RELEASE=61;window.V=/github\.io$|^127\.|^localhost$/.test(location.hostname)?'?v='+RELEASE:'';
 for(const f of['roster','story'])document.write('<script src="a/'+f+'.js'+V+'"><\/script>');
 </script>
 <script>
@@ -335,4 +344,17 @@ let pg0='';const show=()=>{const h=location.hash,to=h==='#play'?'play':h==='#fig
 document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{const to=b.dataset.to,g=()=>{location.hash=to};g()});
 document.querySelector('[data-room]').onclick=()=>{room=1;location.hash='play'};document.querySelectorAll('[data-adv]').forEach(b=>b.onclick=()=>{adv=1;location.hash='play'});$('home').onclick=()=>{location.hash='home'};addEventListener('hashchange',show);show();
 }
+
+// the welcome film: plays when someone opens the site, then offers the adventure. Once per visit.
+(()=>{const W=document.getElementById('welcome'),F=document.getElementById('wfilm'),G=document.getElementById('wgo'),S=document.getElementById('wsnd'),K=document.getElementById('wskip');let seen=false;try{seen=sessionStorage.getItem('botg-welcome')==='1';sessionStorage.setItem('botg-welcome','1')}catch(e){}
+if(seen||location.hash==='#play'||location.hash==='#fighters'||location.hash==='#how')return;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const end=()=>{F.pause();W.classList.add('done');G.hidden=false;S.hidden=K.hidden=true;document.getElementById('wstart').focus()};
+const close=()=>{F.pause();F.removeAttribute('src');F.load();W.hidden=true;removeEventListener('keydown',kd,true)};
+const kd=e=>{if(W.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}};
+W.hidden=false;addEventListener('keydown',kd,true);
+if(still){end()}else{F.src='img/welcome.mp4'+(window.V||'');F.onended=end;F.onerror=end;F.play().catch(()=>end());K.focus()}
+S.onclick=()=>{F.muted=!F.muted;S.textContent=F.muted?'Sound on':'Sound off';if(F.paused)F.play().catch(()=>{})};
+K.onclick=end;document.getElementById('wlater').onclick=close;
+document.getElementById('wstart').onclick=()=>{close();const b=document.querySelector('[data-adv]');if(b)b.click();else location.hash='play'};})();
 </script></body></html>
