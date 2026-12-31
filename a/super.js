@@ -126,7 +126,7 @@ class Supers{constructor(){this.puff=new Puffs(520);this.chip=new Bits(rockG(),2
   case'slash':if(a%2===0)this.slips(x,y,.4,1,.48,[[.95,.55,.68],[1,.78,.84]],.15,60);break;case'wave':if(e.sup&&a%3===0)this.slips(x-f*2,y+R_(-3,4),.4,1,1.05,[[.82,.78,.66],[.7,.66,.55]],.2,70);break;
   case'column':for(let i=0;i<5;i++)this.ember(x,.5,0,R_(-1.1,1.1),R_(.1,1.2),R_(-.3,.4),R_(8,22),[1.2,2.2,4]);if(a===1){this.rubble(x,.4,0,7,.7,[.13,.12,.12],1.1);this.poof(x,.7,0,5,1.4,[.3,.33,.42],.5,.35);this.ring(G,x,1.2,[.5,.75,1]);this.flash(x,6,[.6,.75,1],12)}break;
   case'glow':for(let i=0;i<3;i++){const w=Math.random()*6.28,q=R_(.1,.5);this.ember(x+Math.cos(w)*8,y+Math.sin(w)*7,R_(-3,3),Math.cos(w)*q,Math.sin(w)*q,0,22,[.9,3.2,1.4])}break;
-  case'roller':for(let i=0;i<2;i++)this.smoke(x+f*R_(-4,7),.8,R_(-4,5),f*R_(0,.3),R_(.05,.2),0,R_(3,5.4),R_(26,44),fl,.42);if(a%3===0)this.rubble(x+5,.4,R_(-3,4),1,.8,fl.map(v=>v*.7),.9);break;
+  case'roller':if(a%2===0)this.smoke(x-R_(5,9),.6,R_(-7,-3),-R_(0,.2),R_(.04,.14),0,R_(2.2,3.6),R_(20,32),fl,.26);if(a%3===0)this.rubble(x+5,.4,R_(-3,4),1,.8,fl.map(v=>v*.7),.9);break;
   case'gear':for(let i=0;i<2;i++)this.ember(x-f*1.5,.3,-1,-f*R_(.2,.9),R_(.1,.6),R_(0,.2),R_(10,22),[4,2.6,.9])}
   if(D.hoof){const z0=D.z[D.z.length-1];for(let i=0;i<D.hoof;i++)if(a%2===0||D.hoof>1)this.smoke(x+f*R_(-7,6),.7,R_(z0-1,-2),f*.12,R_(.03,.1),0,R_(2.4,4.4),R_(26,46),fl,.42);if(a%4===0)this.rubble(x+f*R_(-5,5),.3,R_(z0,-2),1,.4,fl.map(v=>v*.6),.7)}
   if(D.sea&&a===1)this.ring(G,x+f*12,1.6,[.6,.9,1])}
