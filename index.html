@@ -3,10 +3,10 @@
 <title>Battle of the Greats 3D</title>
 <meta name="claude:search" content="Home page and playable 3D arcade fighting game starring fifty-four historical figures in nine worlds, from Ancient Egypt and Greece to presidents and dictators. Visitors read fighter bios, moves and famous quotes, browse twenty arenas, learn the controls, then press Play to fight the computer or a friend on one keyboard. Crimson and yellow arcade look with realistic 3D characters and costumes. Also called a versus fighter or history brawler.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b3172b"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3d0d18"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Cinzel:wght@900&display=swap">
 <style>
-:root{color-scheme:dark;--red:#b3172b;--deep:#6d0a1e;--ink:#1c0a12;--sun:#ffd02e;--sky:#36c5c0;--w:#fff6e6}
+:root{color-scheme:dark;--red:#3d0d18;--deep:#22060e;--ink:#1c0a12;--sun:#ffd02e;--sky:#36c5c0;--w:#fff6e6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}html.play,.play body{height:100%}
 body{margin:0;background:var(--red);color:var(--w);font:500 18px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;overflow-x:clip}
@@ -252,8 +252,8 @@ button.go{background:var(--sun);color:var(--ink);font-size:22px}
 #tn{margin:0 0 4px;font:900 21px/1.1 Cinzel,Georgia,serif;color:var(--sun)}#tx{margin:0;font:600 25px/1.3 Spectral,Georgia,serif;color:var(--w);text-wrap:pretty}#th{margin:4px 0 0;font-size:18px;color:var(--sky)}#th:empty{display:none}
 #to{display:flex;gap:10px;margin-top:12px}#to:empty{display:none}#to button{flex:1;min-height:52px;font-size:19px}#tm{margin:8px 0 0;font-size:17px;color:var(--sky)}
 #ts{position:absolute;right:0;top:-54px}
-#cd,#camp{position:absolute;inset:0;z-index:7;display:grid;place-items:center;overflow:auto;padding:14px}#cd{background:#1c0a1266}#camp{background:#1c0a12f2}
-#cd>div{width:min(660px,100%);background:#1c0a12f5;border:3px solid var(--sun);border-radius:14px;padding:22px 24px;text-align:center;display:grid;gap:12px}
+#cd,#camp{position:absolute;inset:0;z-index:7;display:grid;place-items:safe center;overflow:auto;padding:14px}#cd{position:fixed}#cd{background:#1c0a1266}#camp{background:#1c0a12f2}
+#cd>div{width:min(660px,100%);max-width:calc(100vw - 28px);background:#1c0a12f5;border:3px solid var(--sun);border-radius:14px;padding:22px 24px;text-align:center;display:grid;gap:12px}
 #cd h2,#camp h2{font-size:clamp(27px,5vw,42px);color:var(--sun);text-wrap:balance}#cd h3{margin:0;font-size:23px;color:var(--sky)}#cd p{margin:0;font:600 21px/1.4 Spectral,Georgia,serif}#cd .go,#camp .go{min-width:150px}
 #camp>div{width:100%;max-width:1100px;text-align:center;display:grid;gap:9px}#camp p,#camp h3{margin:0}#camp .k{font-weight:700;color:var(--sky);font-size:20px}#camp .s{font:600 21px/1.3 Spectral,Georgia,serif}#camp h3{color:var(--sun);font-size:22px;margin-top:4px}#camp .n{font-size:18px}
 #cw{display:flex;gap:8px;overflow-x:auto;padding:5px;justify-content:safe center;scrollbar-width:none}#cw button{flex:none;width:98px;padding:0;overflow:hidden;line-height:1.05;font-size:15px}#cw img{display:block;width:100%;height:auto}#cw span{display:grid;place-items:center;min-height:36px;padding:2px 3px;background:var(--ink)}#cw [aria-pressed=true]{outline:4px solid var(--sun);outline-offset:0}#cw [aria-pressed=true] span{background:var(--sun);color:var(--ink)}
@@ -263,8 +263,8 @@ button.go{background:var(--sun);color:var(--ink);font-size:22px}
 .th{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);padding:8px max(16px,env(safe-area-inset-left));font:900 clamp(19px,3vw,30px)/1.1 Cinzel,Georgia,serif;color:var(--sun)}.tx{background:linear-gradient(#1c0a1200,#1c0a12f0 34%);padding:54px max(18px,6vw) max(18px,env(safe-area-inset-bottom));text-align:center}
 #tb{font-size:21px;color:var(--sun)}#tc{margin:4px auto 0;max-width:34ch;font:600 clamp(23px,3.4vw,36px)/1.25 Spectral,Georgia,serif;color:#fff6e6;text-wrap:balance}#td{display:block;margin:12px auto 0;max-width:62ch;font-size:18px;line-height:1.35;color:var(--sky)}#td[hidden]{display:none}
 .tl{background:var(--ink)!important}.tl #hud,.tl #tools,.tl #cc,.tl #keys,.tl #purse,.tl #msg,.tl #sub,.tl #ban{visibility:hidden}.tl #pad{visibility:hidden}
-@media(orientation:portrait){.stp:not(.stc) #ban,.ride #ban{top:auto;bottom:240px}}
-#big,#lanes{display:none}.stp #acts,.stp #ally{display:none}.stp #big{display:block;width:138px;height:138px;flex:none;margin-right:10px;border-radius:50%;padding:0;border:5px solid var(--w);font-size:29px;color:#fff;background:#b3172b;touch-action:none;user-select:none;-webkit-user-select:none}#big.on,#lanes .on{transform:scale(.94);filter:brightness(1.25)}
+@media(orientation:portrait){.stp:not(.stc) #ban,.ride #ban{top:122px;bottom:auto;font-size:15px;padding:5px 10px 6px}}
+#big,#lanes{display:none}.stp #acts,.stp #ally{display:none}.stp #big{display:block;width:138px;height:138px;flex:none;margin-right:10px;border-radius:50%;padding:0;border:5px solid var(--w);font-size:29px;color:#fff;background:#3d0d18;touch-action:none;user-select:none;-webkit-user-select:none}#big.on,#lanes .on{transform:scale(.94);filter:brightness(1.25)}
 .stc #dir{display:none}.stc #lanes{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lanes button{width:94px;height:112px;padding:0;border-radius:18px;border:4px solid var(--w);background:#1f6a80;color:#fff;font-size:26px;touch-action:none;user-select:none;-webkit-user-select:none}
 .chip{display:inline-block;width:20px;height:18px;background:linear-gradient(125deg,#f4eee2 45%,#a89f8e 46%);clip-path:polygon(0 60%,28% 6%,78% 0,100% 62%,60% 100%)}.ch{margin-left:12px}
 .wc .lv{font-style:normal;font-size:18px;line-height:1;letter-spacing:3px}.lv.l1{color:#cfe0f2}.lv.l2{color:var(--sun)}.lv.l3{color:#7fe6ff}
@@ -294,7 +294,7 @@ button.go{background:var(--sun);color:var(--ink);font-size:22px}
 </div>
 <script>
 /* raise RELEASE with every update, so browsers never mix old saved files with new ones */
-const RELEASE=68;window.V=/github\.io$|^127\.|^localhost$/.test(location.hostname)?'?v='+RELEASE:'';
+const RELEASE=69;window.V=/github\.io$|^127\.|^localhost$/.test(location.hostname)?'?v='+RELEASE:'';
 for(const f of['roster','story'])document.write('<script src="a/'+f+'.js'+V+'"><\/script>');
 </script>
 <script>
